@@ -1,0 +1,6 @@
+# Copy to worker/.dev.vars for local development (never commit .dev.vars).
+ACCESS_KEY=ReplaceWith24AlphaNumChars
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173
+# Optional, enables TURN relay (see README):
+# TURN_KEY_ID=
+# TURN_KEY_API_TOKEN=

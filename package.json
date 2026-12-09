@@ -1,0 +1,30 @@
+{
+  "name": "meta-showandtell",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@wearables-ui-toolkit/icons": "130.33.0",
+    "@wearables-ui-toolkit/mrbd": "130.33.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.1.1",
+    "playwright": "1.55.0",
+    "sharp": "0.35.4",
+    "typescript": "5.9.3",
+    "vite": "8.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
