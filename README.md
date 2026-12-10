@@ -21,8 +21,8 @@ Video and audio travel directly between the two devices (WebRTC). The Worker onl
 
 | Who | URL |
 | --- | --- |
-| Glasses (you) | `https://scooterdo.github.io/meta-showandtell/?key=YOUR_KEY` |
-| Viewer (your boss) | `https://scooterdo.github.io/meta-showandtell/watch/?key=YOUR_KEY` |
+| Glasses (you) | `https://YOUR-WEBSITE-NAME-HERE/meta-showandtell/?key=YOUR_KEY` |
+| Viewer (other person) | `https://YOUR-WEBSITE-NAME-HERE/meta-showandtell/watch/?key=YOUR_KEY` |
 
 The viewer page also accepts the key typed in by hand if the link has none. `?=KEY` and `?KEY` work too.
 
