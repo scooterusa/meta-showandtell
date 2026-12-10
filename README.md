@@ -5,9 +5,21 @@
 
 Show someone what you are looking at, live, from your **Meta Ray-Ban Display** glasses, and talk it through with them.
 
-- The glasses run a small app that streams the camera and microphone.
+- The glasses connect via an android app that connects to your camera and microphone on your glasses.
+- The android app has adjustable quality settings for video streaming.
 - The person watching opens a link on any **computer or phone**, sees the live video, and talks back (two-way audio).
 - Everything is gated by a **24-character, case-sensitive alphanumeric key**. The key is checked by a **Cloudflare Worker**; it is never in the website's code.
+
+
+This project was written using Claude. This project is unofficial and not affiliated with Google, Meta, or Ray-Ban
+
+
+## How This Works
+
+> **Important:** Meta's web apps on the Ray-Ban Display currently cannot use the glasses' camera or
+> microphone. To stream the **glasses camera**, use the Android app in [`android/`](android/README.md).
+> The glasses web page in this project cannot capture video, but the same page works in a phone
+> browser (it will share the phone's camera instead).
 
 ```
  Glasses app ──┐                         ┌── Viewer page (computer / phone)
@@ -61,14 +73,14 @@ To change the key later: run `npx wrangler secret put ACCESS_KEY` again. Old lin
 3. Repo **Settings → Secrets and variables → Actions → Variables**: add `API_BASE` = your Worker address from step 2.
 4. Push to `main`. The included workflow builds and deploys.
 
-### 4. Add the app to the glasses
+### 4. Install the Android app
 
-Open the glasses URL above in the Meta AI app flow for adding a web app (see Meta's Wearables docs). Keep the key in the link.
+Follow [`android/README.md`](android/README.md) to put the glasses-camera app on your Android phone.
 
 ## Using it
 
 1. Put on the glasses, open the app, choose **Start sharing**. Allow camera and microphone if asked.
-2. Send the viewer link to your boss.
+2. Send the viewer link to whom you want so they can view the stream.
 3. They tap **Join**, allow their microphone, and the video and audio connect.
 4. **Mute** on the glasses silences your mic; the viewer sees a "Wearer's mic is muted" note. The viewer has Mic, Sound, Full screen and Leave controls.
 5. **Stop sharing** turns the camera and mic off.
@@ -112,7 +124,7 @@ Delete `worker/.wrangler` between runs if you want to clear local lockout state.
 ## Known limits
 
 - Quality adapts automatically; the glasses cap video at about 1.8 Mbps and 720p to protect battery and heat. Adjust `src/shared/config.ts`.
-- The glasses app needs the glasses' browser to allow camera and microphone access to web apps. If it does not, the app shows "Camera access was blocked" or "This browser does not offer camera access to web apps."
+- Web apps on the glasses cannot use the camera or microphone (Meta's current documentation lists both as unsupported), which is why the Android app exists.
 
 ## License
 
