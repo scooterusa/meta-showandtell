@@ -7,7 +7,7 @@
   // Non-secret settings. ACCESS_KEY is NOT set here; see README ("wrangler secret put ACCESS_KEY").
   "vars": {
     // Comma-separated list of origins allowed to call this Worker (no trailing slash).
-    "ALLOWED_ORIGINS": "https://scooterdo.github.io"
+    "ALLOWED_ORIGINS": "https://scooterusa.github.io"
   },
 
   "durable_objects": {
