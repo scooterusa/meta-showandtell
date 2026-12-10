@@ -1,5 +1,8 @@
 # meta-showandtell
 
+## This is in active development and may contain bugs or other issues.
+
+
 Show someone what you are looking at, live, from your **Meta Ray-Ban Display** glasses, and talk it through with them.
 
 - The glasses run a small app that streams the camera and microphone.
