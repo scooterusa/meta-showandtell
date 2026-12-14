@@ -22,12 +22,12 @@ Show someone what you are looking at, live, from your **Meta Ray-Ban Display** g
 
 Video and audio travel directly between the two devices (WebRTC). The Worker only checks the key and passes the connection setup messages.
 
-## URLs
+## URLs for testing purposes
 
 | Who | URL |
 | --- | --- |
-| Glasses (you) | `https://scooterusa.github.io/meta-showandtell/?key=YOUR_KEY` |
-| Viewer (your boss) | `https://scooterusa.github.io/meta-showandtell/watch/?key=YOUR_KEY` |
+| Mobile Phone or Computer (you) | `https://scooterusa.github.io/meta-showandtell/?key=YOUR_KEY` |
+| Viewer (using web browser) | `https://scooterusa.github.io/meta-showandtell/watch/?key=YOUR_KEY` |
 
 The viewer page also accepts the key typed in by hand if the link has none. `?=KEY` and `?KEY` work too.
 
@@ -52,7 +52,7 @@ npx wrangler deploy
 (Dashboard alternative: Workers & Pages → your Worker → Settings → Variables and Secrets → add `ACCESS_KEY` as a **Secret**.)
 
 Note the Worker address it prints, like `https://meta-showandtell-auth.<you>.workers.dev`.
-`ALLOWED_ORIGINS` in `worker/wrangler.jsonc` is already set to `https://scooterusa.github.io`; change it if your Pages address differs.
+`ALLOWED_ORIGINS` in `worker/wrangler.jsonc` is already set to `https://scooterusa.github.io`. **If you are going to use this project you must change this entry before use.**
 
 To change the key later: run `npx wrangler secret put ACCESS_KEY` again. Old links stop working immediately.
 
@@ -77,8 +77,12 @@ Follow [`android/README.md`](android/README.md) to put the glasses-camera app on
 
 Up to 4 viewers can watch at once. Only one wearer can share at a time; starting on a second device replaces the first.
 
-## Security notes
+## Meta AI Developer Account Required
+You must have a verified Meta AI Developer Account in order to use the app with the glasses, and developer mode must be enabled in your meta AI app for the glasses. 
+You can setup your personal account by following the instructions here https://wearables.developer.meta.com/docs/develop/verification/
 
+
+## Security notes
 - The key is compared in constant time on the Worker. Anyone who guesses wrong 5 times from one address is locked out for 15 minutes.
 - After the key check, devices use a signed token that expires in 12 hours. The token is sent as a WebSocket subprotocol, not in the URL.
 - The Worker only accepts browser requests from `ALLOWED_ORIGINS`.
