@@ -87,7 +87,7 @@ class ShareController(private val app: Application) {
     @Volatile private var lastH = 0
     private var routedAudio = false
 
-    fun start(apiBaseRaw: String, key: String, useGlassesAudio: Boolean, quality: String) {
+    fun start(apiBaseRaw: String, key: String, useGlassesAudio: Boolean, quality: String, frameRate: Int) {
         val phase = _state.value.phase
         if (phase == Phase.STARTING || phase == Phase.LIVE) return
         val apiBase = Api.normalizeBase(apiBaseRaw)
@@ -114,6 +114,7 @@ class ShareController(private val app: Application) {
                 val cam = GlassesCamera(
                     scope = scope,
                     quality = quality,
+                    frameRate = frameRate,
                     onFrame = { buf, w, h ->
                         frameCount.incrementAndGet()
                         lastW = w

@@ -25,6 +25,7 @@ import java.nio.ByteBuffer
 class GlassesCamera(
     private val scope: CoroutineScope,
     private val quality: String,
+    private val frameRate: Int,
     private val onFrame: (ByteBuffer, Int, Int) -> Unit,
     private val onStatus: (String) -> Unit,
     private val onFatal: (String) -> Unit,
@@ -71,7 +72,7 @@ class GlassesCamera(
                     "MEDIUM" -> VideoQuality.MEDIUM
                     else -> VideoQuality.HIGH
                 },
-                frameRate = 24,
+                frameRate = frameRate,
             ),
         ).fold(
             onSuccess = { added ->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- eye with the iris cut out, plus a solid pupil (single color for themed icons) -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M22,54 C34,28 74,28 86,54 C74,80 34,80 22,54 Z M54,40 a14,14 0 1,0 0,28 a14,14 0 1,0 0,-28 z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,47 a7,7 0 1,0 0,14 a7,7 0 1,0 0,-14 z" />
+</vector>

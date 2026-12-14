@@ -1,20 +1,10 @@
 # meta-showandtell
 
-## This is in active development and may contain bugs or other issues.
-
-
 Show someone what you are looking at, live, from your **Meta Ray-Ban Display** glasses, and talk it through with them.
 
-- The glasses connect via an android app that connects to your camera and microphone on your glasses.
-- The android app has adjustable quality settings for video streaming.
+- The glasses run a small app that streams the camera and microphone.
 - The person watching opens a link on any **computer or phone**, sees the live video, and talks back (two-way audio).
 - Everything is gated by a **24-character, case-sensitive alphanumeric key**. The key is checked by a **Cloudflare Worker**; it is never in the website's code.
-
-
-This project was written using Claude. This project is unofficial and not affiliated with Google, Meta, or Ray-Ban
-
-
-## How This Works
 
 > **Important:** Meta's web apps on the Ray-Ban Display currently cannot use the glasses' camera or
 > microphone. To stream the **glasses camera**, use the Android app in [`android/`](android/README.md).
@@ -36,8 +26,8 @@ Video and audio travel directly between the two devices (WebRTC). The Worker onl
 
 | Who | URL |
 | --- | --- |
-| Glasses (you) | `https://YOUR-WEBSITE-NAME-HERE/meta-showandtell/?key=YOUR_KEY` |
-| Viewer (other person) | `https://YOUR-WEBSITE-NAME-HERE/meta-showandtell/watch/?key=YOUR_KEY` |
+| Glasses (you) | `https://scooterusa.github.io/meta-showandtell/?key=YOUR_KEY` |
+| Viewer (your boss) | `https://scooterusa.github.io/meta-showandtell/watch/?key=YOUR_KEY` |
 
 The viewer page also accepts the key typed in by hand if the link has none. `?=KEY` and `?KEY` work too.
 
@@ -62,7 +52,7 @@ npx wrangler deploy
 (Dashboard alternative: Workers & Pages → your Worker → Settings → Variables and Secrets → add `ACCESS_KEY` as a **Secret**.)
 
 Note the Worker address it prints, like `https://meta-showandtell-auth.<you>.workers.dev`.
-`ALLOWED_ORIGINS` in `worker/wrangler.jsonc` is already set to `https://scooterdo.github.io`; change it if your Pages address differs.
+`ALLOWED_ORIGINS` in `worker/wrangler.jsonc` is already set to `https://scooterusa.github.io`; change it if your Pages address differs.
 
 To change the key later: run `npx wrangler secret put ACCESS_KEY` again. Old links stop working immediately.
 
@@ -80,7 +70,7 @@ Follow [`android/README.md`](android/README.md) to put the glasses-camera app on
 ## Using it
 
 1. Put on the glasses, open the app, choose **Start sharing**. Allow camera and microphone if asked.
-2. Send the viewer link to whom you want so they can view the stream.
+2. Send the viewer link to your boss.
 3. They tap **Join**, allow their microphone, and the video and audio connect.
 4. **Mute** on the glasses silences your mic; the viewer sees a "Wearer's mic is muted" note. The viewer has Mic, Sound, Full screen and Leave controls.
 5. **Stop sharing** turns the camera and mic off.

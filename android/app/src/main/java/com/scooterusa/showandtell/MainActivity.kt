@@ -161,9 +161,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun beginSharing(apiBase: String, key: String, glassesAudio: Boolean, quality: String) {
+    private fun beginSharing(apiBase: String, key: String, glassesAudio: Boolean, quality: String, frameRate: Int) {
         val start: () -> Unit = {
-            controller.start(apiBase, key, glassesAudio, quality)
+            controller.start(apiBase, key, glassesAudio, quality, frameRate)
             startForegroundService(Intent(this, ShareService::class.java))
         }
         val needed = buildList {
@@ -207,10 +207,11 @@ class MainActivity : ComponentActivity() {
         val share by controller.state.collectAsState()
         val registration by Wearables.registrationState.collectAsState()
 
-        var apiBase by remember { mutableStateOf(prefs.getString("api", null) ?: BuildConfig.DEFAULT_API_BASE) }
+        var apiBase by remember { mutableStateOf(prefs.getString("api", "") ?: "") }
         var key by remember { mutableStateOf(prefs.getString("key", "") ?: "") }
         var glassesAudio by remember { mutableStateOf(prefs.getBoolean("glassesAudio", true)) }
-        var quality by remember { mutableStateOf(prefs.getString("quality", "HIGH") ?: "HIGH") }
+        var quality by remember { mutableStateOf(prefs.getString("quality", "MEDIUM") ?: "MEDIUM") }
+        var frameRate by remember { mutableStateOf(prefs.getInt("fps", 30)) }
 
         val registered = registration == RegistrationState.REGISTERED
         val cameraGranted = cameraStatus == PermissionStatus.Granted
@@ -235,6 +236,7 @@ class MainActivity : ComponentActivity() {
                 value = apiBase,
                 onValueChange = { apiBase = it },
                 label = { Text("Worker address") },
+                placeholder = { Text("https://your-worker.your-name.workers.dev") },
                 singleLine = true,
                 enabled = !sharing,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
@@ -268,6 +270,22 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            Text("Frame rate", style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(15, 24, 30).forEach { f ->
+                    if (f == frameRate) {
+                        Button(onClick = {}, enabled = !sharing) { Text("$f fps") }
+                    } else {
+                        OutlinedButton(onClick = { frameRate = f }, enabled = !sharing) { Text("$f fps") }
+                    }
+                }
+            }
+            Text(
+                "The glasses send video over Bluetooth, which has limited room. If the frame rate " +
+                    "is low, pick a lower quality. Lower quality uses less Bluetooth and keeps more frames.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+
             if (!registered) {
                 Text("Step 1: connect this app to your glasses through the Meta AI app.")
                 Button(onClick = { Wearables.startRegistration(this@MainActivity) }, modifier = Modifier.fillMaxWidth()) {
@@ -295,9 +313,10 @@ class MainActivity : ComponentActivity() {
                                 .putString("key", key)
                                 .putBoolean("glassesAudio", glassesAudio)
                                 .putString("quality", quality)
+                                .putInt("fps", frameRate)
                                 .apply()
                             notice = null
-                            beginSharing(apiBase, key, glassesAudio, quality)
+                            beginSharing(apiBase, key, glassesAudio, quality, frameRate)
                         }
                     },
                     enabled = sharing || (keyOk && apiBase.isNotBlank()),
