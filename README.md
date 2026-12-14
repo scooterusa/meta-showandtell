@@ -6,6 +6,8 @@ Show someone what you are looking at, live, from your **Meta Ray-Ban Display** g
 - The person watching opens a link on any **computer or phone**, sees the live video, and talks back (two-way audio).
 - Everything is gated by a **24-character, case-sensitive alphanumeric key**. The key is checked by a **Cloudflare Worker**; it is never in the website's code.
 
+## This This project is unofficial and not affiliated with YouTube, Google, Meta, or Ray-Ban
+
 > **Important:** Meta's web apps on the Ray-Ban Display currently cannot use the glasses' camera or
 > microphone. To stream the **glasses camera**, use the Android app in [`android/`](android/README.md).
 > The glasses web page in this project cannot capture video, but the same page works in a phone
