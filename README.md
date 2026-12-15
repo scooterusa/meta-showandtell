@@ -6,7 +6,7 @@ Show someone what you are looking at, live, from your **Meta Ray-Ban Display** g
 - The person watching opens a link on any **computer or phone**, sees the live video, and talks back (two-way audio).
 - Everything is gated by a **24-character, case-sensitive alphanumeric key**. The key is checked by a **Cloudflare Worker**; it is never in the website's code.
 
-## This This project is unofficial and not affiliated with YouTube, Google, Meta, or Ray-Ban
+## This This project is unofficial and not affiliated with Google, Meta, or Ray-Ban
 
 > **Important:** Meta's web apps on the Ray-Ban Display currently cannot use the glasses' camera or
 > microphone. To stream the **glasses camera**, use the Android app in [`android/`](android/README.md).
@@ -119,7 +119,7 @@ Delete `worker/.wrangler` between runs if you want to clear local lockout state.
 
 ## Known limits
 
-- Quality adapts automatically; the glasses cap video at about 1.8 Mbps and 720p to protect battery and heat. Adjust `src/shared/config.ts`.
+- The glasses send video to the phone over Bluetooth, which has limited room, so higher resolutions deliver fewer frames per second (often about 15 fps at High). The Android app has Low / Medium / High quality and 15 / 24 / 30 fps settings; Medium or Low at 30 fps gives the smoothest video, and the app shows what the glasses actually deliver. Video is sent on to viewers at up to about 4 Mbps.
 - Web apps on the glasses cannot use the camera or microphone (Meta's current documentation lists both as unsupported), which is why the Android app exists.
 
 ## License
